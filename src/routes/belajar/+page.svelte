@@ -15,21 +15,19 @@
 	<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:20px">
 		{#if data.cert}
 			<div class="card">
-				<span class="pill">Sertifikat terakhir</span>
-				<h3 style="margin-top:10px">{data.cert.cefr}, Level {data.cert.level}</h3>
+				<p class="small muted">Sertifikat terakhir</p>
+				<h3 style="margin-top:4px">{data.cert.cefr}, Level {data.cert.level}</h3>
 				<a class="btn line sm" style="margin-top:12px" href="/sertifikat/{data.cert.code}">Lihat sertifikat</a>
 			</div>
 		{:else}
 			<div class="card">
-				<span class="pill">Langkah pertama</span>
-				<h3 style="margin-top:10px">Cek levelmu dulu</h3>
+				<h3>Cek levelmu dulu</h3>
 				<p class="small muted" style="margin-top:6px">Supaya pelajarannya pas, tidak terlalu gampang dan tidak terlalu sulit.</p>
 				<a class="btn blue sm" style="margin-top:12px" href="/tes-level">Mulai tes level</a>
 			</div>
 		{/if}
 		<div class="card">
-			<span class="pill">Segera</span>
-			<h3 style="margin-top:10px">Pelajaran harian</h3>
+			<h3>Pelajaran harian</h3>
 			<p class="small muted" style="margin-top:6px">Pemutar pelajaran, kartu kosakata, dan latihan bicara sedang disiapkan untuk beta.</p>
 		</div>
 	</div>

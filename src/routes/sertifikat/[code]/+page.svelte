@@ -29,7 +29,7 @@
 					<div>{LABEL[k]}<b>{data.cert.skills[k] == null ? '–' : Math.round(data.cert.skills[k] as number)}</b></div>
 				{/each}
 			</div>
-			<div class="row" style="justify-content:space-between"><span class="tiny">Kode cek: {data.cert.code} · {date(data.cert.issued_at)}</span><span class="tiny muted">Bukan pengganti IELTS atau TOEFL resmi</span></div>
+			<div class="row" style="justify-content:space-between"><span class="tiny">Kode cek {data.cert.code}, terbit {date(data.cert.issued_at)}</span><span class="tiny muted">Bukan pengganti IELTS atau TOEFL resmi</span></div>
 		</div>
 	{:else}
 		<div class="card formcard">

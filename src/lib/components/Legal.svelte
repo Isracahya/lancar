@@ -9,7 +9,7 @@
 <main class="band" id="isi">
 	<article class="prose">
 		<h1 style="font-size:36px">{title}</h1>
-		<p class="tiny muted" style="margin-top:8px">Versi 2026-12 · Draf, masih diperiksa sebelum peluncuran.</p>
+		<p class="tiny muted" style="margin-top:8px">Versi Desember 2026. Masih draf, diperiksa dulu sebelum peluncuran.</p>
 		{@render children()}
 	</article>
 </main>

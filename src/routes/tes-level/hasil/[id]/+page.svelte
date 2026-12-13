@@ -8,18 +8,14 @@
 <SiteHeader user={data.user} />
 <main class="band" id="isi"><div class="narrow">
 	<div class="card">
-		<span class="pill" style="background:var(--ok2);color:var(--ok)">Hasil tes</span>
-		<h1 style="margin-top:10px;font-size:34px">Level kamu: {r.cefr}, Level {r.level}</h1>
+		<p class="hand">Tesnya selesai!</p>
+		<h1 style="margin-top:4px;font-size:40px">Level kamu: {r.cefr}, Level {r.level}</h1>
 		{#if data.currentLevel > r.level}
 			<p class="small muted" style="margin-top:8px">Levelmu di akun tetap Level {data.currentLevel}, karena tes ulang tidak menurunkan level.</p>
 		{/if}
-		<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:16px 0">
+		<div class="scorerow">
 			{#each r.skills as s (s.key)}
-				<div class="card" style="padding:10px;text-align:center{s.low ? ';border-color:var(--red)' : ''}">
-					<span class="tiny muted">{s.label}</span>
-					<div style="font:650 26px 'Fraunces Variable',serif{s.low ? ';color:var(--red)' : ''}">{s.score === null ? '–' : Math.round(s.score)}</div>
-					<span class="tiny muted">{s.score === null ? 'Belum dinilai' : s.note}</span>
-				</div>
+				<div class:low={s.low}><span>{s.label}</span><b>{s.score === null ? '–' : Math.round(s.score)}</b><span>{s.score === null ? 'Belum dinilai' : s.note}</span></div>
 			{/each}
 		</div>
 		{#if r.weakest}

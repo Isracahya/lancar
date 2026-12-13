@@ -82,8 +82,8 @@
 <main class="band" id="isi"><div class="narrow">
 	{#if !a}
 		<div class="card">
-			<span class="pill">Gratis · sekitar 15 menit</span>
-			<h1 style="font-size:34px;margin-top:12px">Tes level English</h1>
+			<h1 style="font-size:40px">Tes level English</h1>
+			<p class="hand" style="margin-top:6px">gratis, sekitar 15 menit</p>
 			<p class="muted" style="margin-top:10px">30 soal grammar, kosakata, reading, listening, dan 5 pertanyaan yang dijawab dengan suara. Soalnya makin lama makin sulit. Kalau tidak tahu, pilih "Belum tahu" saja; menebak tidak membantu nilaimu.</p>
 			<ul class="small" style="margin:14px 0;padding-left:20px;display:grid;gap:6px">
 				<li>Siapkan tempat yang cukup tenang dan headset kalau ada.</li>
@@ -108,7 +108,7 @@
 		{/if}
 
 		<div class="card">
-			<span class="pill">Soal {a.position + 1} dari {a.total} · {SKILL[q.skill]}</span>
+			<p class="small muted">Soal {a.position + 1} dari {a.total}, <b style="color:var(--tinta)">{SKILL[q.skill]}</b></p>
 
 			{#if q.passage}
 				<div class="sheet" style="margin-top:14px;padding:16px 16px 16px 40px"><p style="line-height:34px">{q.passage}</p></div>
@@ -127,7 +127,7 @@
 					<input type="hidden" name="qid" value={q.id} />
 					<div class="opts">
 						{#each q.options ?? [] as o, i (i)}
-							<button class="opt" name="choice" value={i} disabled={busy}>{String.fromCharCode(65 + i)}. {o}</button>
+							<button class="opt" name="choice" value={i} disabled={busy}><b>{String.fromCharCode(65 + i)}</b>{o}</button>
 						{/each}
 					</div>
 					<button class="btn line sm" name="choice" value="skip" style="margin-top:12px" disabled={busy}>Belum tahu</button>

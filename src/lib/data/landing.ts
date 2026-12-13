@@ -1,20 +1,22 @@
+// Pemeran tetap. Wajah, suara, dan video dibuat dengan AI dan diberi label jujur.
 export const CAST = [
-	['BS', '#2140a8', 'Bu Sari', 'Guru utama', 'Lima belas tahun mengajar di SMA di Bandung. Muncul di video pembuka setiap unit dan menulis laporan mingguanmu.'],
-	['RA', '#1f7a4d', 'Raka', 'Teman sekantor', 'Staf marketing di Jakarta yang baru naik jabatan. Lawan bicaramu untuk urusan kantor, rapat, dan email.'],
-	['NA', '#b4532a', 'Nadia', 'Mahasiswi', 'Semester akhir, sedang menyiapkan beasiswa ke luar negeri. Teman latihan wawancara dan persiapan ujian.'],
-	['TM', '#6b3fa0', 'Tom', 'Rekan dari Australia', 'Konsultan yang baru pindah ke Jakarta. Bicaranya cepat dengan logat Australia, cocok untuk melatih telinga.'],
-	['MI', '#0e6f80', 'Mei', 'Resepsionis hotel di Bali', 'Melayani tamu dari banyak negara. Muncul di skenario hotel, bandara, dan restoran.'],
-	['PH', '#8a2d4a', 'Pak Hendra', 'Manajer', 'Atasan Raka. Tegas tapi adil. Kamu ketemu dia di skenario wawancara kerja dan negosiasi.']
+	{ i: 'KI', c: '#1c3d99', name: 'Kirana', role: 'Guru utama', note: 'Membuka setiap unit, menulis catatan merah di jawabanmu, dan mengirim laporan mingguan.' },
+	{ i: 'RF', c: '#1d7048', name: 'Rafael', role: 'Teman sekantor', note: 'Staf marketing di Jakarta yang baru naik jabatan. Lawan bicaramu untuk rapat, email, dan urusan kantor.' },
+	{ i: 'AL', c: '#a2481f', name: 'Alya', role: 'Mahasiswi', note: 'Semester akhir, lagi siapin beasiswa ke luar negeri. Teman latihan wawancara dan ujian.' },
+	{ i: 'LI', c: '#5b3a94', name: 'Liam', role: 'Konsultan dari Australia', note: 'Baru pindah ke Jakarta. Ngomongnya cepat dengan logat Australia, pas buat melatih telinga.' },
+	{ i: 'SE', c: '#0d6573', name: 'Selena', role: 'Resepsionis hotel di Bali', note: 'Melayani tamu dari banyak negara. Ketemu dia di skenario hotel, bandara, dan restoran.' },
+	{ i: 'MI', c: '#7f2944', name: 'Michel', role: 'Manajer', note: 'Atasan Rafael. Tegas tapi adil. Dia yang mewawancaraimu dan jadi lawan negosiasi.' }
 ] as const;
 
-export const LEVELS = [
-	['Pra-A1', 'Level 0', 'Bahasa Indonesia penuh', 'Mulai dari nol', ['Alfabet dan bunyi yang sering tertukar', 'Angka, hari, dan jam', 'Memperkenalkan diri']],
-	['A1', 'Level 1–2', 'Bahasa Indonesia penuh', 'Percakapan dasar', ['Pesan makanan dan minuman', 'Kegiatan sehari-hari', 'Tanya arah dan waktu']],
-	['A2', 'Level 3–4', 'Bahasa Indonesia penuh', 'Cerita pengalaman', ['Cerita kejadian kemarin', 'Rencana liburan', 'Chat dan email kerja singkat']],
-	['B1', 'Level 5–7', 'Indonesia dan English', 'Mandiri di kantor', ['Minta tolong dan minta izin', 'Wawancara kerja', 'Menyampaikan pendapat']],
-	['B2', 'Level 8–10', 'English, kamus Indonesia tersedia', 'Diskusi dan persiapan IELTS', ['Presentasi dan negosiasi', 'Esai argumentasi', 'Rapat dengan logat berbeda']],
-	['C1', 'Level 11–13', 'English', 'Kerja dan kuliah tingkat lanjut', ['Idiom dan nada bicara', 'Membaca laporan rumit', 'Debat terstruktur']],
-	['C2', 'Level 14–16', 'English', 'Setara pengguna mahir', ['Membujuk dan bernegosiasi tingkat atas', 'Menulis untuk publikasi', 'Bicara spontan topik apa pun']]
+/** Pembagian CEFR di penggaris level 0 sampai 16. */
+export const BANDS = [
+	{ cefr: 'Pra-A1', from: 0, to: 0, title: 'Mulai dari nol', lang: 'Penjelasan penuh dalam bahasa Indonesia.', units: ['Alfabet dan bunyi yang sering tertukar', 'Angka, hari, dan jam', 'Memperkenalkan diri'] },
+	{ cefr: 'A1', from: 1, to: 2, title: 'Percakapan dasar', lang: 'Penjelasan penuh dalam bahasa Indonesia.', units: ['Pesan makanan dan minuman', 'Kegiatan sehari-hari', 'Tanya arah dan waktu'] },
+	{ cefr: 'A2', from: 3, to: 4, title: 'Cerita pengalaman', lang: 'Penjelasan penuh dalam bahasa Indonesia.', units: ['Cerita kejadian kemarin', 'Rencana liburan', 'Chat dan email kerja singkat'] },
+	{ cefr: 'B1', from: 5, to: 7, title: 'Mandiri di kantor', lang: 'Campuran Indonesia dan English.', units: ['Minta tolong dan minta izin', 'Wawancara kerja', 'Menyampaikan pendapat'] },
+	{ cefr: 'B2', from: 8, to: 10, title: 'Diskusi dan persiapan IELTS', lang: 'English, kamus Indonesia selalu tersedia.', units: ['Presentasi dan negosiasi', 'Esai argumentasi', 'Rapat dengan logat berbeda'] },
+	{ cefr: 'C1', from: 11, to: 13, title: 'Kerja dan kuliah tingkat lanjut', lang: 'English.', units: ['Idiom dan nada bicara', 'Membaca laporan rumit', 'Debat terstruktur'] },
+	{ cefr: 'C2', from: 14, to: 16, title: 'Setara pengguna mahir', lang: 'English.', units: ['Membujuk dan bernegosiasi', 'Menulis untuk publikasi', 'Bicara spontan topik apa pun'] }
 ] as const;
 
 export const FAQ = [
