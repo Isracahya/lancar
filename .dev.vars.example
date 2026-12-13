@@ -1,0 +1,14 @@
+# Salin jadi .dev.vars untuk pengembangan lokal. Jangan pernah commit file .dev.vars.
+# Di staging/produksi, isi lewat: wrangler secret put NAMA --env staging
+APP_URL=http://localhost:5173
+SESSION_PEPPER=ganti-dengan-32-karakter-acak
+RESEND_API_KEY=
+EMAIL_FROM=Lancar <halo@contoh.id>
+AZURE_SPEECH_KEY=
+AZURE_SPEECH_REGION=southeastasia
+GEMINI_KEY_TEXT=
+GEMINI_KEY_VOICE=
+AI_GATEWAY_URL=
+MIDTRANS_SERVER_KEY=
+MIDTRANS_IS_PRODUCTION=false
+ADMIN_EMAILS=

@@ -1,0 +1,38 @@
+{
+	"name": "lancar",
+	"private": true,
+	"version": "0.1.0",
+	"type": "module",
+	"scripts": {
+		"dev": "node --env-file-if-exists=.dev.vars node_modules/vite/bin/vite.js dev",
+		"build": "vite build",
+		"preview": "wrangler pages dev .svelte-kit/cloudflare",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"test": "vitest run",
+		"db:migrate:local": "wrangler d1 migrations apply lancar-db --local",
+		"db:migrate:staging": "wrangler d1 migrations apply lancar-db-staging --remote --env staging",
+		"db:migrate:prod": "wrangler d1 migrations apply lancar-db --remote --env production"
+	},
+	"devDependencies": {
+		"@cloudflare/workers-types": "^5.20261210.1",
+		"@sveltejs/adapter-cloudflare": "^10.0.0",
+		"@sveltejs/kit": "^3.5.2",
+		"@sveltejs/vite-plugin-svelte": "^7.3.3",
+		"cf": "^1.1.0",
+		"svelte": "^5.61.0",
+		"svelte-check": "^4.8.0",
+		"typescript": "^6.0.3",
+		"vite": "^8.4.2",
+		"vitest": "^5.1.2",
+		"wrangler": "^4.173.1"
+	},
+	"dependencies": {
+		"@fontsource-variable/figtree": "^5.3.1",
+		"@fontsource-variable/fraunces": "^5.3.2",
+		"@fontsource/caveat": "^5.3.1"
+	},
+	"imports": {
+		"#lib/*.svelte": "./src/lib/*.svelte",
+		"#lib/*": "./src/lib/*.ts"
+	}
+}

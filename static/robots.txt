@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /belajar
+Disallow: /akun
+Disallow: /admin
+Disallow: /api/
+Sitemap: https://lancar.pages.dev/sitemap.xml

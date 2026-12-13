@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - name: Pastikan kunci jawaban dan rahasia tidak masuk ke bundle browser
+        run: |
+          if grep -rlE '"answer"|SESSION_PEPPER|pbkdf2' .svelte-kit/output/client; then
+            echo "Ada data sensitif di bundle browser" && exit 1
+          fi
+      - run: npm audit --audit-level=high --omit=dev

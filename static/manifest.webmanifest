@@ -1,0 +1,9 @@
+{
+	"name": "Lancar, belajar ngomong English",
+	"short_name": "Lancar",
+	"start_url": "/belajar",
+	"display": "standalone",
+	"background_color": "#fbfbf8",
+	"theme_color": "#2140a8",
+	"icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
