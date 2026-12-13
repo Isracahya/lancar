@@ -2,16 +2,16 @@
 	import SiteHeader from '#lib/components/SiteHeader.svelte';
 	import SiteFooter from '#lib/components/SiteFooter.svelte';
 	import Pricing from '#lib/components/Pricing.svelte';
-	import HeroCorrection from '#lib/components/HeroCorrection.svelte';
-	import { CAST, BANDS, FAQ } from '#lib/data/landing';
+	import HeroDemo from '#lib/components/HeroDemo.svelte';
+	import { CAST, BANDS, FAQ, CONTENTS } from '#lib/data/landing';
 
 	let { data } = $props();
 	let band = $state(3);
 	let certName = $state('Rina Kartika');
 	const b = $derived(BANDS[band]);
 
-	const title = 'Lancar: belajar ngomong English sampai lancar';
-	const desc = 'Cek level English gratis 15 menit, belajar 10 sampai 15 menit sehari, latihan bicara dengan AI, dan setiap kesalahan dijelaskan pakai bahasa Indonesia.';
+	const title = 'Lancar: belajar English dari nol sampai mahir, dengan guru AI';
+	const desc = '17 level English dari nol sampai C2: grammar, kosakata, listening, speaking, menulis, dan persiapan ujian. Dipandu AI, dijelaskan pakai bahasa Indonesia. Cek level gratis.';
 	const LEVELS = Array.from({ length: 17 }, (_, i) => i);
 </script>
 
@@ -29,9 +29,9 @@
 	<!-- Hero: satu-satunya bagian yang bergerak -->
 	<section class="wrap hero">
 		<div class="hero-text">
-			<h1>Grammar sudah hafal, giliran ngomong malah diam?</h1>
+			<h1>Belajar English dari nol sampai mahir, dengan guru AI yang sabar.</h1>
 			<p class="lead measure">
-				Latihan bicara dengan AI 10 sampai 15 menit sehari. Setiap kalimat yang salah dicoret, dibetulkan, dan dijelaskan pakai bahasa Indonesia, persis seperti dikoreksi guru les.
+				Grammar, kosakata, listening, speaking, dan menulis dalam satu jalur yang berurutan. Mulai dari level yang pas buat kamu, belajar 15 menit sehari, dan setiap kesalahan dijelaskan pakai bahasa Indonesia sampai kamu benar-benar paham.
 			</p>
 			<div class="row">
 				<a class="btn" href="/tes-level">Cek level gratis</a>
@@ -39,30 +39,23 @@
 			</div>
 			<p class="small muted" style="margin-top:18px">Tes level 15 menit, hasilnya langsung keluar beserta sertifikat. Tanpa kartu kredit.</p>
 		</div>
-		<HeroCorrection />
+		<HeroDemo />
 	</section>
 
-	<!-- Masalah -->
-	<section class="band" aria-labelledby="h-masalah">
+	<!-- Isi materi: daftar isi buku -->
+	<section class="band" id="isi-materi" aria-labelledby="h-isi" style="padding-top:clamp(24px,4vw,48px)">
 		<div class="wrap">
-			<h2 id="h-masalah" class="measure">Tiga hal yang bikin orang Indonesia susah ngomong English</h2>
-			<ul class="problems">
-				<li>
-					<h3>Salahnya tidak ketahuan</h3>
-					<p class="example"><span class="wrong">I very like</span> this song. <span class="hand">I really like</span></p>
-					<p class="muted">Kalau latihan sendiri, tidak ada yang bilang ini salah. Kesalahan yang sama keulang terus sampai jadi kebiasaan.</p>
-				</li>
-				<li>
-					<h3>Malu salah di depan orang</h3>
-					<p class="example"><span class="wrong">Sorry, my English is bad...</span> <span class="hand">coba lagi, santai</span></p>
-					<p class="muted">Di kelas atau kantor, salah sedikit rasanya semua orang memperhatikan. Di sini kamu boleh salah seratus kali, tidak ada yang menertawakan.</p>
-				</li>
-				<li>
-					<h3>Materinya loncat-loncat</h3>
-					<p class="example"><span class="wrong">Senin tenses, Selasa idiom, Rabu lupa semua</span></p>
-					<p class="muted">Video pendek enak ditonton, tapi kamu tidak tahu sudah sampai mana. Di sini ada urutan jelas dari Level 0 sampai C2.</p>
-				</li>
-			</ul>
+			<h2 id="h-isi">Isi materinya</h2>
+			<p class="muted measure" style="margin-top:12px">Setiap level punya 6 unit, setiap unit 4 pelajaran. Satu pelajaran melatih semua bagian di bawah ini, jadi kamu tidak cuma hafal rumus.</p>
+			<ol class="toc">
+				{#each CONTENTS as c (c.name)}
+					<li>
+						<div class="toc-head"><h3>{c.name}</h3><span class="dots" aria-hidden="true"></span><span class="lv">{c.level}</span></div>
+						<p>{c.what}</p>
+						<p class="eg"><span class="hand">contoh</span> {c.example}</p>
+					</li>
+				{/each}
+			</ol>
 		</div>
 	</section>
 
@@ -136,6 +129,30 @@
 		</div>
 	</section>
 
+	<!-- Masalah -->
+	<section class="band" aria-labelledby="h-masalah">
+		<div class="wrap">
+			<h2 id="h-masalah" class="measure">Kenapa banyak orang sudah belajar bertahun-tahun tapi belum lancar</h2>
+			<ul class="problems">
+				<li>
+					<h3>Salahnya tidak ketahuan</h3>
+					<p class="example"><span class="wrong">I very like</span> this song. <span class="hand">I really like</span></p>
+					<p class="muted">Kalau latihan sendiri, tidak ada yang bilang ini salah. Kesalahan yang sama keulang terus sampai jadi kebiasaan.</p>
+				</li>
+				<li>
+					<h3>Malu salah di depan orang</h3>
+					<p class="example"><span class="wrong">Sorry, my English is bad...</span> <span class="hand">coba lagi, santai</span></p>
+					<p class="muted">Di kelas atau kantor, salah sedikit rasanya semua orang memperhatikan. Di sini kamu boleh salah seratus kali, tidak ada yang menertawakan.</p>
+				</li>
+				<li>
+					<h3>Materinya loncat-loncat</h3>
+					<p class="example"><span class="wrong">Senin tenses, Selasa idiom, Rabu lupa semua</span></p>
+					<p class="muted">Video pendek enak ditonton, tapi kamu tidak tahu sudah sampai mana. Di sini ada urutan jelas dari Level 0 sampai C2.</p>
+				</li>
+			</ul>
+		</div>
+	</section>
+
 	<!-- Sertifikat -->
 	<section class="band" id="sertifikat" aria-labelledby="h-sert">
 		<div class="wrap certwrap">
@@ -188,6 +205,16 @@
 		padding-top: clamp(28px, 5vw, 64px); padding-bottom: clamp(48px, 6vw, 88px);
 	}
 	@media (max-width: 920px) { .hero { grid-template-columns: 1fr; } }
+	.toc { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 56px; }
+	@media (max-width: 860px) { .toc { grid-template-columns: 1fr; } }
+	.toc li { padding: 20px 0; border-bottom: 1px solid var(--garis); }
+	.toc-head { display: flex; align-items: baseline; gap: 10px; }
+	.toc-head h3 { font-size: 24px; flex: none; }
+	.dots { flex: 1; border-bottom: 2px dotted var(--garis); transform: translateY(-5px); }
+	.lv { flex: none; font-size: 14px; font-weight: 600; color: var(--tinta); }
+	.toc p { margin-top: 6px; }
+	.toc .eg { color: var(--pensil); font-size: 15.5px; }
+	.toc .eg .hand { font-size: 21px; margin-right: 4px; }
 	.lead { font-size: 19px; color: var(--pensil); margin: 22px 0 30px; }
 
 	.problems { list-style: none; padding: 0; margin: 36px 0 0; border-top: 1px solid var(--garis); }

@@ -90,7 +90,7 @@
 </div>
 
 <style>
-	.demo { padding-top: 22px; line-height: var(--baris); }
+	.demo { padding-top: 22px; line-height: var(--baris); min-height: 420px; }
 	.who { font-size: 14px; font-weight: 600; color: var(--pensil); line-height: var(--baris); }
 	.line { font-size: clamp(19px, 2vw, 22px); line-height: var(--baris); padding-top: var(--baris); }
 	.w { position: relative; white-space: nowrap; }

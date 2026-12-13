@@ -19,6 +19,16 @@ export const BANDS = [
 	{ cefr: 'C2', from: 14, to: 16, title: 'Setara pengguna mahir', lang: 'English.', units: ['Membujuk dan bernegosiasi', 'Menulis untuk publikasi', 'Bicara spontan topik apa pun'] }
 ] as const;
 
+/** Isi satu pelajaran, ditampilkan sebagai daftar isi. Contoh diambil dari unit pilot Level 6. */
+export const CONTENTS = [
+	{ name: 'Grammar', level: 'Level 0 sampai 16', what: 'Dijelaskan pakai bahasa Indonesia, fokus ke kesalahan yang khas orang Indonesia, lalu langsung dipakai dalam kalimat.', example: '"Can you" ke teman, "could you" ke rekan kerja, "would you mind" ke atasan. Bedanya di mana?' },
+	{ name: 'Kosakata', level: '6 sampai 11 kata per pelajaran', what: 'Setiap kata ada arti, contoh kalimat, dan jadwal ulang otomatis supaya tidak lupa.', example: 'borrow dan lend, lalu ungkapan "I owe you one".' },
+	{ name: 'Listening', level: 'Mulai Level 1', what: 'Dialog orisinal dengan logat berbeda, dari Jakarta sampai Australia, ditambah soal setelah mendengar.', example: 'Rafael minta tolong pinjam laptop ke Liam karena slide harus dikirim jam tiga.' },
+	{ name: 'Speaking', level: 'Semua level', what: 'Ucapkan ulang dengan skor per kata, jawab pertanyaan, roleplay, sampai telepon dengan AI.', example: 'Minta izin pulang lebih awal ke Michel tanpa terdengar kasar.' },
+	{ name: 'Menulis', level: 'Mulai Level 3', what: 'Email kerja, cerita, dan esai dikoreksi per kata, lengkap dengan versi yang lebih wajar.', example: 'Email singkat minta perpanjangan deadline ke klien.' },
+	{ name: 'Persiapan ujian', level: 'Paket Ngobrol AI + Ujian', what: 'Simulasi IELTS, TOEFL ITP, dan TOEIC dengan timer. Writing dan speaking dinilai, bukan pilihan ganda.', example: 'IELTS Speaking part 2: ceritakan orang yang pernah membantumu.' }
+] as const;
+
 export const FAQ = [
 	['Saya benar-benar mulai dari nol. Bisa?', 'Bisa. Level 0 sampai A2 dijelaskan penuh dalam bahasa Indonesia, mulai dari cara baca huruf dan bunyi.'],
 	['Apa bedanya telepon hemat dan telepon cepat?', 'Telepon hemat sudah termasuk di paket, 60 menit sebulan untuk Premium. Ada jeda 1 sampai 2 detik sebelum AI menjawab. Telepon cepat responnya hampir tanpa jeda dan bisa dipotong seperti telepon biasa, dibeli lewat top-up 20 menit Rp25.900.'],
